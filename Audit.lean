@@ -53,13 +53,14 @@ theorem as_printed {H : ℕ → Type*} [∀ n, NormedAddCommGroup (H n)]
 #print axioms spectral_conclusions
 #print axioms gap_cube
 #print axioms checked_window
+#print axioms checked_window_iff
 
 open Lean Elab Command in
 elab "audit_spectral_axioms" : command => do
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
   for decl in [``unconditional_shift, ``arithmetic_one_shift, ``arithmetic_obstruction, ``arithmetic_real_zeros, ``arithmetic_prescribed, ``as_printed, ``spectral_conclusions, ``prescribed_admissible, ``slow_compatibility,
                ``buchstab_drop, ``beta_samples_cancel, ``gap_cube, ``window_thresholds,
-               ``factorial_window, ``checked_window, ``separated_spectrum,
+               ``factorial_window, ``checked_window, ``checked_window_iff, ``separated_spectrum,
                ``BandSieve.inclusion_exclusion, ``BandSieve.extra_layer, ``BandSieve.residue_discrepancy, ``BandSieve.weighted_discrepancy, ``BandSieve.prime_mass_windows, ``BandSieve.layer_population, ``BandSieve.signed_matrix_lower, ``BandSieve.transpose, ``BandSieve.row_tests, ``BandSieve.growing_rows, ``BandSieve.wheel_small, ``residue_row_witness, ``reflectedBeta_mass, ``reflectedBeta_support, ``real_zeros_from_gain, ``some_width_iff_decay] do
     for ax in (← liftCoreM (Lean.collectAxioms decl)) do
       unless allowed.contains ax do

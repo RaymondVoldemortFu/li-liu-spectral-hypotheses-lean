@@ -13,6 +13,7 @@ GoldbachSpectral.gap_cube
 GoldbachSpectral.window_thresholds
 GoldbachSpectral.factorial_window
 GoldbachSpectral.checked_window
+GoldbachSpectral.checked_window_iff
 GoldbachSpectral.separated_spectrum
 GoldbachSpectral.BandSieve.inclusion_exclusion
 GoldbachSpectral.BandSieve.extra_layer
