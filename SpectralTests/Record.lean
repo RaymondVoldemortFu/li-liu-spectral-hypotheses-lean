@@ -23,5 +23,10 @@ theorem checked_window :
     exact h
   · exact ⟨by decide +kernel,by norm_num1,by norm_num1⟩
 
+/-- Exact width criterion using the already checked boundary witness. -/
+theorem checked_window_iff (w : ℝ) :
+    EmptyWindow 742856 w ↔ w ≤ 1281/742856 :=
+  checked_window.1.iff_of_boundary checked_window.2.1 (by norm_num) w
+
 end GoldbachSpectral
 

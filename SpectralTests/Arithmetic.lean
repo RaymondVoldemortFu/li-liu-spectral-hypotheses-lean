@@ -33,6 +33,20 @@ theorem coeff_ne_zero_iff {N n : ℕ} (hn : n ≤ N) :
 def EmptyWindow (N : ℕ) (w : ℝ) : Prop :=
   ∀ n : ℕ, n ≤ N → |(n:ℝ) / N - 1/2| < w → ¬ GoodPair N n (N-n)
 
+theorem EmptyWindow.mono {N : ℕ} {w r : ℝ} (gap : EmptyWindow N r) (h : w ≤ r) :
+    EmptyWindow N w :=
+  fun n hn hd => gap n hn (hd.trans_le h)
+
+/-- A pair on the boundary certifies the largest empty open window.
+The endpoint itself is allowed because `EmptyWindow` uses strict inequality. -/
+theorem EmptyWindow.iff_of_boundary {N p q : ℕ} {r : ℝ} (gap : EmptyWindow N r)
+    (pair : GoodPair N p q) (dist : |(p:ℝ) / N - 1/2| = r) (w : ℝ) :
+    EmptyWindow N w ↔ w ≤ r := by
+  refine ⟨fun hw => le_of_not_gt fun hlt => ?_, gap.mono⟩
+  have hsum := pair.1
+  apply hw p (by omega) (dist.trans_lt hlt)
+  rwa [show N - p = q by omega]
+
 /-- The one-variable form of the weighted sum, restricted to the support n+m=N. -/
 noncomputable def sample (N : ℕ) (F : ℝ → ℝ) : ℝ :=
   (∑ n ∈ Finset.range (N+1), coeff N n * F ((n:ℝ)/N)) / N

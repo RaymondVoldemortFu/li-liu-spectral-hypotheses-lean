@@ -15,3 +15,23 @@ con-leche: accepted 73668 declarations (--verified)
 Audit.ndjson axiom declarations: Classical.choice, Quot.sound, propext
 208D6FCF2F8DB99EB70DCC0B20B923AC3D9F90719B12CB3BCC5FDF8E5CA30597
 Lean, lean4lean, con-leche and nanoda accepted the same export.
+
+2026-12-15 UTC, arithmetic replay with checked_window_iff (33 roots)
+Selected output from verification/replay.py arithmetic --lean-only and
+three separate checks of the resulting .lake/build/Audit.ndjson.
+
+info: Audit.lean:56:0: 'GoldbachSpectral.checked_window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7810 jobs).
+Lean default kernel accepts the solution
+Audit.ndjson axiom declarations: Classical.choice, Quot.sound, propext
+4085565B797053F89C28EB265D06849A7549591B1702A707539C328D2209C24A
+Lean accepted the export and the axiom audit passed.
+
+lean4lean --import
+checked 73677 declarations
+
+con-leche --verified --jobs=4 --progress=12000
+con-leche: accepted 73676 declarations (--verified)
+
+nanoda_bin (four threads, three-axiom allowlist, theorem statements printed)
+Checked 76332 declarations with no errors

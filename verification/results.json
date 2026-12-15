@@ -75,11 +75,12 @@
     ]
   },
   "arithmetic_support": {
+    "date": "2026-12-15",
     "export": ".lake/build/Audit.ndjson",
-    "bytes": 585030296,
-    "sha256": "208d6fcf2f8db99eb70dcc0b20b923ac3d9f90719b12cb3bcc5fdf8e5ca30597",
-    "lean4lean_declarations": 73669,
-    "con_leche_records": 73668,
+    "bytes": 585089350,
+    "sha256": "4085565b797053f89c28eb265d06849a7549591b1702a707539c328d2209c24a",
+    "lean4lean_declarations": 73677,
+    "con_leche_records": 73676,
     "kernels": [
       "leanchecker --from-export",
       "lean4lean --import",
@@ -89,7 +90,7 @@
     "lean": "4.36.0",
     "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
     "lake_jobs": 7810,
-    "export_roots": 32,
+    "export_roots": 33,
     "axioms": [
       "propext",
       "Classical.choice",
